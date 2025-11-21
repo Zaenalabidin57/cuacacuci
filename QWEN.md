@@ -5,7 +5,7 @@ A weather forecast mobile application specifically designed to help users identi
 
 ## Technology Stack
 - **Backend**: Go (Golang) REST API
-- **Frontend**: Lynx.js (JavaScript framework for native Android apps)
+- **Frontend**: Kotlin with Jetpack Compose (native Android)
 - **Weather API**: OpenWeatherMap API (free tier)
 - **Database**: SQLite for simplicity (user data and caching)
 - **Mobile Platform**: Android
@@ -37,7 +37,7 @@ A weather forecast mobile application specifically designed to help users identi
   - Poor (20-39): Not recommended
   - Bad (0-19): Avoid outdoor drying
 
-### 3. Mobile User Interface (Lynx.js Android App)
+### 3. Mobile User Interface (Kotlin Jetpack Compose Android App)
 - **Main Dashboard**:
   - Current weather summary with cards
   - Today's drying recommendation with visual indicators
@@ -98,7 +98,7 @@ A weather forecast mobile application specifically designed to help users identi
 3. Calculate drying scores using algorithm
 4. Cache results in SQLite with expiration timestamps
 5. Store user preferences in SQLite
-6. Serve processed data via REST API to Lynx.js frontend
+6. Serve processed data via REST API to Kotlin Jetpack Compose frontend
 
 ## Project Structure
 
@@ -123,26 +123,44 @@ cuacacuci/
 │   │   └── migrations.go
 │   └── config/
 │       └── settings.go
-├── frontend/
-│   ├── package.json
-│   ├── lynx.config.js
-│   ├── src/
-│   │   ├── main.js
-│   │   ├── screens/
-│   │   │   ├── Dashboard.js
-│   │   │   ├── Forecast.js
-│   │   │   ├── Settings.js
-│   │   │   └── Locations.js
-│   │   ├── components/
-│   │   │   ├── WeatherCard.js
-│   │   │   ├── DryingScore.js
-│   │   │   └── Charts.js
-│   │   ├── services/
-│   │   │   └── api.js
-│   │   └── utils/
-│   │       └── helpers.js
-│   └── android/
-│       └── app/
+├── android/
+│   ├── app/
+│   │   ├── build.gradle.kts
+│   │   ├── src/
+│   │   │   ├── main/
+│   │   │   │   ├── java/com/cuacacuci/
+│   │   │   │   │   ├── MainActivity.kt
+│   │   │   │   │   ├── ui/
+│   │   │   │   │   │   ├── theme/
+│   │   │   │   │   │   │   ├── Color.kt
+│   │   │   │   │   │   │   ├── Theme.kt
+│   │   │   │   │   │   │   └── Type.kt
+│   │   │   │   │   │   ├── screens/
+│   │   │   │   │   │   │   ├── DashboardScreen.kt
+│   │   │   │   │   │   │   ├── ForecastScreen.kt
+│   │   │   │   │   │   │   ├── SettingsScreen.kt
+│   │   │   │   │   │   │   └── LocationsScreen.kt
+│   │   │   │   │   │   ├── components/
+│   │   │   │   │   │   │   ├── WeatherCard.kt
+│   │   │   │   │   │   │   ├── DryingScore.kt
+│   │   │   │   │   │   │   └── Charts.kt
+│   │   │   │   │   │   └── navigation/
+│   │   │   │   │   │       └── AppNavigation.kt
+│   │   │   │   │   ├── data/
+│   │   │   │   │   │   ├── api/
+│   │   │   │   │   │   │   └── WeatherApiService.kt
+│   │   │   │   │   │   ├── models/
+│   │   │   │   │   │   │   └── WeatherModels.kt
+│   │   │   │   │   │   └── repository/
+│   │   │   │   │   │       └── WeatherRepository.kt
+│   │   │   │   │   └── utils/
+│   │   │   │   │       └── Helpers.kt
+│   │   │   │   └── AndroidManifest.xml
+│   │   │   └── test/
+│   │   └── build.gradle.kts
+│   ├── build.gradle.kts
+│   ├── gradle.properties
+│   └── settings.gradle.kts
 ├── shared/
 │   └── types.go
 ├── scripts/
@@ -161,35 +179,35 @@ cuacacuci/
 - Create authentication and user management
 - API testing and documentation
 
-### Phase 2: Lynx.js Frontend Setup (Week 2-3)
-- Set up Lynx.js project for Android development
-- Configure Android build environment
-- Create basic app navigation and screens
-- Implement API client service
-- Set up state management and data flow
-- Basic UI components and styling
+### Phase 2: Kotlin Jetpack Compose Android Setup (Week 2-3)
+- Set up Android project with Kotlin and Jetpack Compose
+- Configure Gradle build system and dependencies
+- Create basic app navigation with Compose Navigation
+- Implement Material Design 3 theming
+- Set up Retrofit for API communication
+- Create basic UI components and screens
 
 ### Phase 3: Core Features Implementation (Week 3-4)
-- Build main dashboard with weather cards
-- Implement drying score visualization
-- Create 7-day forecast carousel
-- Add location management with GPS
-- Implement detailed forecast view with charts
-- Add user preferences and settings
+- Build main dashboard with weather cards using Jetpack Compose
+- Implement drying score visualization with custom Compose components
+- Create 7-day forecast carousel with LazyRow and cards
+- Add location management with GPS and LocationManager
+- Implement detailed forecast view with MPAndroidChart
+- Add user preferences and settings with DataStore
 
 ### Phase 4: Native Android Integration (Week 4-5)
-- Implement push notifications
-- Create home screen widgets
-- Add offline mode with local caching
+- Implement push notifications with Firebase Cloud Messaging
+- Create home screen widgets with Glance
+- Add offline mode with Room database and caching
 - System integration (share, calendar events)
-- Performance optimization
-- Error handling and edge cases
+- Performance optimization with Compose optimization
+- Error handling and edge cases with proper exception handling
 
 ### Phase 5: Testing & Polish (Week 5-6)
-- Unit and integration testing
-- UI/UX testing and improvements
+- Unit and integration testing with JUnit and Espresso
+- UI/UX testing and improvements with Compose testing
 - Security audit and hardening
-- Performance profiling
+- Performance profiling with Android Profiler
 - Beta testing and feedback
 - Final bug fixes and optimization
 
@@ -219,22 +237,121 @@ RATE_LIMIT_REQUESTS=100
 RATE_LIMIT_WINDOW_MINUTES=15
 ```
 
-### Frontend Configuration (lynx.config.js)
-```javascript
-module.exports = {
-  entry: './src/main.js',
-  target: 'android',
-  output: {
-    path: './dist/android',
-    bundleName: 'WeatherDryingApp'
-  },
-  plugins: [
-    '@lynxjs/plugin-android',
-    '@lynxjs/plugin-navigation'
-  ],
-  define: {
-    API_BASE_URL: process.env.API_BASE_URL || 'http://localhost:8080/api'
-  }
+### Android App Configuration (build.gradle.kts)
+```kotlin
+// App level build.gradle.kts
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    id("kotlin-kapt")
+    id("dagger.hilt.android.plugin")
+    id("kotlin-parcelize")
+}
+
+android {
+    namespace = "com.cuacacuci"
+    compileSdk = 34
+
+    defaultConfig {
+        applicationId = "com.cuacacuci"
+        minSdk = 24
+        targetSdk = 34
+        versionCode = 1
+        versionName = "1.0"
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        vectorDrawables {
+            useSupportLibrary = true
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+        debug {
+            buildConfigField("String", "API_BASE_URL", "\"http://10.0.2.2:8080/api/\"")
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+    kotlinOptions {
+        jvmTarget = "1.8"
+    }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
+    composeOptions {
+        kotlinCompilerExtensionVersion = "1.5.4"
+    }
+    packaging {
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        }
+    }
+}
+
+dependencies {
+    // Core Android
+    implementation("androidx.core:core-ktx:1.12.0")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.7.0")
+    implementation("androidx.activity:activity-compose:1.8.2")
+
+    // Compose BOM
+    implementation(platform("androidx.compose:compose-bom:2023.10.01"))
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.ui:ui-graphics")
+    implementation("androidx.compose.ui:ui-tooling-preview")
+    implementation("androidx.compose.material3:material3")
+
+    // Navigation
+    implementation("androidx.navigation:navigation-compose:2.7.5")
+
+    // Network
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+
+    // Dependency Injection
+    implementation("com.google.dagger:hilt-android:2.48")
+    implementation("androidx.hilt:hilt-navigation-compose:1.1.0")
+    kapt("com.google.dagger:hilt-compiler:2.48")
+
+    // Location
+    implementation("com.google.android.gms:play-services-location:21.0.1")
+
+    // Charts
+    implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
+
+    // Notifications
+    implementation("com.google.firebase:firebase-messaging-ktx:23.4.0")
+
+    // Widgets
+    implementation("androidx.glance:glance-appwidget:1.0.0")
+
+    // DataStore
+    implementation("androidx.datastore:datastore-preferences:1.0.0")
+
+    // Room
+    implementation("androidx.room:room-runtime:2.6.1")
+    implementation("androidx.room:room-ktx:2.6.1")
+    kapt("androidx.room:room-compiler:2.6.1")
+
+    // Testing
+    testImplementation("junit:junit:4.13.2")
+    androidTestImplementation("androidx.test.ext:junit:1.1.5")
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
+    androidTestImplementation(platform("androidx.compose:compose-bom:2023.10.01"))
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-tooling")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
 ```
 
@@ -311,33 +428,30 @@ require (
 ```
 
 ### Frontend Dependencies
-```json
-{
-  "name": "weather-drying-frontend",
-  "version": "1.0.0",
-  "dependencies": {
-    "@lynxjs/core": "^1.0.0",
-    "@lynxjs/navigation": "^1.0.0",
-    "@lynxjs/android": "^1.0.0",
-    "axios": "^1.5.0",
-    "chart.js": "^4.4.0",
-    "date-fns": "^2.30.0"
-  },
-  "devDependencies": {
-    "@lynxjs/cli": "^1.0.0",
-    "babel-core": "^6.26.3",
-    "webpack": "^5.88.0"
-  }
-}
+```kotlin
+// Android dependencies are defined in build.gradle.kts above
+// Key dependencies include:
+- Jetpack Compose for UI
+- Retrofit for API calls
+- Hilt for dependency injection
+- Room for local database
+- DataStore for preferences
+- Navigation Compose for navigation
+- MPAndroidChart for charts
+- Play Services Location for GPS
+- Firebase Cloud Messaging for notifications
+- Glance for widgets
 ```
 
 ## Installation & Setup
 
 ### Prerequisites
 - Go 1.21+
-- Node.js 18+
-- Android Studio
+- Android Studio Hedgehog | 2023.1.1 or later
+- Kotlin 1.9.10+
+- Android SDK (API 24-34)
 - SQLite 3+
+- Git
 
 ### Backend Setup
 ```bash
@@ -360,22 +474,22 @@ go run main.go --migrate
 go run main.go
 ```
 
-### Frontend Setup
+### Android App Setup
 ```bash
-# Navigate to frontend
-cd ../frontend
+# Navigate to android directory
+cd android
 
-# Install dependencies
-npm install
+# Open project in Android Studio
+# The project will automatically sync Gradle and download dependencies
 
-# Configure Android development
-npx lynx setup android
+# Or build via command line
+./gradlew assembleDebug
 
-# Run development server
-npm run dev
+# Install on connected device/emulator
+./gradlew installDebug
 
-# Build for Android
-npm run build:android
+# Run tests
+./gradlew test
 ```
 
 ## Success Metrics
